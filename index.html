@@ -376,6 +376,68 @@
       color: var(--ink-primary);
     }
 
+    /* 核心师资阵容卡片 */
+    .faculty-showcase {
+      margin: 18px 0 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-blue);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(11, 87, 208, 0.05);
+    }
+
+    .faculty-head {
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #f2f7ff 0%, #eaf2ff 100%);
+      border-bottom: 1px solid var(--border-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .faculty-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--brand-blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .article .faculty-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      line-height: 1.4;
+    }
+
+    .faculty-img-wrap {
+      padding: 14px 12px 10px;
+      background: #ffffff;
+    }
+
+    .faculty-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .article .faculty-foot {
+      margin: 0;
+      padding: 10px 14px 12px;
+      background: #f8fbff;
+      border-top: 1px dashed var(--border-blue);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
     /* 课程总表卡片 */
     .schedule-wrap {
       margin: 18px 0 24px;
@@ -1045,22 +1107,28 @@
               <p class="stat-desc"><strong>海外引进人才占比超 70%</strong><br />立足国际前沿视野，把鲜活的 AI 产业趋势带进中学课堂。</p>
             </div>
             <div class="stat-box">
-              <div class="stat-value">Top 2%</div>
-              <p class="stat-desc"><strong>汇聚多位「全球前 2% 顶尖科学家」</strong><br />以科研一线大咖视角，为初中生做好科学启蒙。</p>
+              <div class="stat-value">7 位</div>
+              <p class="stat-desc"><strong>7 位「全球前 2% 顶尖科学家」</strong><br />以科研一线大咖视角，为初中生做好科学启蒙。</p>
             </div>
           </div>
 
           <div class="callout-note">
             <strong>小科普：什么是「全球前 2% 顶尖科学家榜单」？</strong>
-            该榜单由斯坦福大学 John P.A. Ioannidis 教授团队联合国际权威学术出版社爱思唯尔（Elsevier）发布，基于 Scopus 权威引文数据从全球数百万名学者中遴选出排名前 2% 的顶尖科学家，代表国际学术界对其科研影响力的高度认可。
+            该榜单由斯坦福大学 John P.A. Ioannidis 教授团队联合国际权威学术出版社爱思唯尔（Elsevier）发布，自 2019 年 7 月起已发布八期，基于 Scopus 权威引文数据遴选全球约 20 余万名排名前 2% 的顶尖科学家，代表国际学术界对其科研影响力的高度认可。
           </div>
 
           <p>更重要的是，专家团队深谙初中生的认知特点 -- 不会照搬晦涩的大学论文，而是通过通俗类比、现场演示和手把手实验，把听起来高不可攀的大模型与智能体，变成孩子马上能用、马上能造的趁手工具。</p>
 
-          <figure class="figure">
-            <img src="images/scene-professor-mentoring.jpg" alt="高校人工智能专家教授在实验室手把手指导初中生调试 AI 项目" />
-            <figcaption>专家教授走下讲台手把手指导示意：通俗拆解硬核前沿知识，零基础也能跟得上</figcaption>
-          </figure>
+          <div class="faculty-showcase" aria-label="核心专家导师阵容">
+            <div class="faculty-head">
+              <span class="faculty-badge">核心师资阵容</span>
+              <p class="faculty-title">7 位全球前 2% 顶尖科学家领衔</p>
+            </div>
+            <div class="faculty-img-wrap">
+              <img src="images/ref-faculty-team.png" alt="郑子彬教授、吴嘉婧教授、黄华威教授、周育人教授、陈武辉教授、陈建国副教授、江山副教授" />
+            </div>
+            <p class="faculty-foot">郑子彬 教授 · 吴嘉婧 教授 · 黄华威 教授 · 周育人 教授 · 陈武辉 教授 · 陈建国 副教授 · 江山 副教授<br />注：具体每场授课专家安排以开营实际课表为准。</p>
+          </div>
         </section>
 
         <!-- 板块 03 -->
