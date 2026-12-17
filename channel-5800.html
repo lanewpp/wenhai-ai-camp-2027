@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文海教育 2027 寒假人工智能前沿实践冬令营｜走进中山大学珠海校区</title>
+  <style>
+    :root {
+      --bg-canvas: #eef2f7;
+      --bg-paper: #ffffff;
+      --bg-tint: #f4f8ff;
+      --bg-warm: #fff6f0;
+      --border-light: #e5ebf3;
+      --border-blue: #cfe0ff;
+      --border-warm: #ffd8be;
+      --ink-primary: #18202c;
+      --ink-body: #333e4f;
+      --ink-muted: #66748a;
+      --brand-blue: #0b57d0;
+      --brand-blue-dark: #073b91;
+      --brand-cyan: #0e7490;
+      --accent-coral: #d9480f;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: 18px;
+      --text-body: 15px;
+      --text-sm: 13px;
+      --reader-width: 677px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.82;
+      color: var(--ink-body);
+      background: var(--bg-canvas);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 正式版响应式阅读容器：桌面端居中 677px 纸面，手机端满屏自然阅读 */
+    .stage {
+      width: 100%;
+      max-width: 100%;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .article-shell {
+      width: 100%;
+      min-width: 0;
+      max-width: min(var(--reader-width), 100%);
+      background: var(--bg-paper);
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(15, 30, 58, 0.08), 0 1px 3px rgba(15, 30, 58, 0.05);
+      overflow: hidden;
+    }
+
+    /* 文章主体 */
+    .article {
+      padding: 32px 34px 36px;
+    }
+
+    .article-title {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .article-account {
+      color: #576b95;
+      font-weight: 600;
+    }
+
+    /* 首屏封面海报（视觉底图 + 精准排版） */
+    .hero-poster {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 0 24px;
+      background: #08275c;
+      min-height: 230px;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .hero-poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 30, 72, 0.10) 0%,
+        rgba(6, 26, 64, 0.50) 44%,
+        rgba(5, 22, 56, 0.78) 68%,
+        rgba(4, 18, 48, 0.94) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 26px 24px 20px;
+      color: #ffffff;
+    }
+
+    .article .hero-host {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(5, 22, 56, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 12px;
+      font-weight: 600;
+      color: #e6f2ff;
+      margin: 0 0 8px;
+      text-shadow: 0 1px 4px rgba(4, 18, 46, 0.55);
+    }
+
+    .article .hero-headline {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.24;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(4, 18, 46, 0.45);
+    }
+
+    .article .hero-sub {
+      margin: 0 0 12px;
+      font-size: var(--text-sm);
+      color: #eef5ff;
+      line-height: 1.5;
+      text-shadow: 0 1px 6px rgba(4, 18, 46, 0.45);
+    }
+
+    .hero-bar {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: var(--text-sm);
+      color: #ffffff;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* 正文段落 */
+    .article p {
+      margin: 0 0 15px;
+      font-size: var(--text-body);
+      color: var(--ink-body);
+    }
+
+    .hl {
+      color: var(--brand-blue);
+      font-weight: 700;
+    }
+
+    .hl-warm {
+      color: var(--accent-coral);
+      font-weight: 700;
+    }
+
+    /* 速览卡片 */
+    .summary-card {
+      margin: 22px 0 28px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-blue);
+      border-left: 4px solid var(--brand-blue);
+      border-radius: 12px;
+      padding: 16px 16px 14px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+    }
+
+    .kv-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .kv-list li {
+      padding: 6px 0;
+      border-top: 1px solid rgba(11, 87, 208, 0.08);
+      font-size: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .kv-list li:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .kv-label {
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* 章节标题（有序阅读节点） */
+    .sec {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+
+    .sec-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--brand-blue);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: var(--text-heading);
+      line-height: 1.42;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* 4 个「真」差异化条目（无嵌套卡片） */
+    .pillar-list {
+      margin: 16px 0 22px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .pillar-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .pillar-title {
+      margin: 0 0 6px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+    }
+
+    .pillar-item p {
+      margin: 0;
+    }
+
+    /* 图片容器与图注 */
+    .figure {
+      margin: 20px 0 6px;
+    }
+
+    .figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      background: #e9eff7;
+      border: 1px solid var(--border-light);
+    }
+
+    .figure figcaption {
+      margin-top: 8px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .figure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0 6px;
+    }
+
+    .figure-grid .figure {
+      margin: 0;
+    }
+
+    .figure-grid img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    /* 师资数字锚点 */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-blue);
+      border-radius: 12px;
+      padding: 16px 14px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--brand-blue);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-desc {
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    .callout-note {
+      margin: 16px 0 20px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-left: 3px solid var(--brand-cyan);
+      border-radius: 0 10px 10px 0;
+      font-size: var(--text-sm);
+      line-height: 1.72;
+      color: var(--ink-body);
+    }
+
+    .callout-note strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    /* 核心师资阵容卡片 */
+    .faculty-showcase {
+      margin: 18px 0 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-blue);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(11, 87, 208, 0.05);
+    }
+
+    .faculty-head {
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #f2f7ff 0%, #eaf2ff 100%);
+      border-bottom: 1px solid var(--border-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .faculty-badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--brand-blue);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .article .faculty-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      line-height: 1.4;
+    }
+
+    .faculty-img-wrap {
+      padding: 14px 12px 10px;
+      background: #ffffff;
+    }
+
+    .faculty-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .article .faculty-foot {
+      margin: 0;
+      padding: 10px 14px 12px;
+      background: #f8fbff;
+      border-top: 1px dashed var(--border-blue);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* 课程总表卡片 */
+    .schedule-wrap {
+      margin: 18px 0 24px;
+      max-width: 100%;
+      border: 1px solid var(--border-blue);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .schedule-banner {
+      background: linear-gradient(135deg, #0b57d0 0%, #0941a1 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+    }
+
+    .article .schedule-banner-title {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .article .schedule-banner-sub {
+      margin: 4px 0 0;
+      font-size: var(--text-sm);
+      color: #dbeafe;
+    }
+
+    .schedule-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .schedule-table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #e6edf7;
+      border-right: 1px solid #e6edf7;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .schedule-table th:last-child,
+    .schedule-table td:last-child {
+      border-right: none;
+    }
+
+    .schedule-table thead th {
+      background: #f0f6ff;
+      color: var(--brand-blue-dark);
+      font-weight: 700;
+    }
+
+    .schedule-time {
+      width: 96px;
+      background: #f8fbff;
+      color: var(--brand-blue-dark);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .schedule-table td.schedule-merged {
+      vertical-align: middle;
+    }
+
+    .schedule-foot {
+      padding: 10px 14px;
+      background: #f8fbff;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* 每日沉浸行程时间轴 */
+    .timeline {
+      margin: 22px 0;
+      padding-left: 18px;
+      border-left: 2px solid var(--border-blue);
+    }
+
+    .day-block {
+      position: relative;
+      padding-bottom: 22px;
+    }
+
+    .day-block:last-child {
+      padding-bottom: 4px;
+    }
+
+    .day-block::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand-blue);
+      box-shadow: 0 0 0 3px #e3eeff;
+    }
+
+    .day-heading {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+    }
+
+    .day-sublist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .day-sublist li {
+      margin: 0 0 10px;
+      font-size: var(--text-body);
+      line-height: 1.78;
+    }
+
+    .day-sublist li:last-child {
+      margin-bottom: 0;
+    }
+
+    .day-figure {
+      margin: 12px 0 4px;
+    }
+
+    .day-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    .day-figure figcaption {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .env-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 20px 0 6px;
+    }
+
+    .env-gallery .figure {
+      margin: 0;
+    }
+
+    .env-gallery .figure img {
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      padding: 4px;
+    }
+
+    /* 4 份显性收获 */
+    .outcome-list {
+      margin: 16px 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .outcome-list li {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .outcome-list li:last-child {
+      border-bottom: none;
+    }
+
+    .outcome-title {
+      display: block;
+      margin-bottom: 5px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* 价格与招募卡片 */
+    .enroll-card {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border-blue);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .enroll-head {
+      background: #0b57d0;
+      color: #ffffff;
+      padding: 14px 16px;
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .enroll-body {
+      padding: 16px;
+    }
+
+    .price-panel {
+      margin: 16px 0;
+      padding: 16px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+    }
+
+    .price-title {
+      margin: 0 0 12px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: #9a3412;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 0;
+    }
+
+    .price-tier {
+      font-size: var(--text-body);
+      color: var(--ink-primary);
+    }
+
+    .price-tier small {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .price-amount {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--accent-coral);
+    }
+
+    .price-unit {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #9a3412;
+      margin-left: 2px;
+    }
+
+    .group-note {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(217, 72, 15, 0.28);
+      font-size: var(--text-sm);
+      color: #7c2d12;
+      line-height: 1.6;
+    }
+
+    /* 3 步报名流程 */
+    .steps-list {
+      margin: 16px 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps-list li {
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: var(--bg-tint);
+      border-radius: 10px;
+      font-size: var(--text-body);
+      line-height: 1.7;
+    }
+
+    .steps-list strong {
+      color: var(--brand-blue-dark);
+    }
+
+    /* 4 重认证网格 */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 8px;
+    }
+
+    .cert-item {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-blue);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .cert-item strong {
+      display: block;
+      font-size: var(--text-body);
+      color: var(--brand-blue-dark);
+      margin-bottom: 4px;
+    }
+
+    .cert-item span {
+      display: block;
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--ink-body);
+    }
+
+    /* 底部官方收款二维码转化卡（渠道推广版） */
+    .qr-dual-card {
+      margin: 22px 0 24px;
+      padding: 20px 16px 16px;
+      background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
+      border: 1px solid var(--border-blue);
+      border-radius: 14px;
+    }
+
+    .qr-dual-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .qr-dual-head h4 {
+      margin: 0 0 4px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+    }
+
+    .article .qr-dual-head p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .qr-dual-grid {
+      display: flex;
+      justify-content: center;
+    }
+
+    .qr-item {
+      width: 100%;
+      max-width: 280px;
+      background: #ffffff;
+      border: 1px solid var(--border-blue);
+      border-radius: 12px;
+      padding: 18px 16px 14px;
+      text-align: center;
+    }
+
+    .qr-item.pay {
+      border-color: var(--border-warm);
+      background: #fffdfb;
+    }
+
+    .qr-item img {
+      width: 168px;
+      height: 168px;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+      border-radius: 8px;
+      border: 1px solid #eef2f7;
+      background: #ffffff;
+    }
+
+    .qr-item-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--brand-blue-dark);
+      margin: 0 0 4px;
+    }
+
+    .qr-item.pay .qr-item-title {
+      color: #c2410c;
+    }
+
+    .article .qr-item-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .article .qr-dual-tip {
+      margin: 14px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-blue);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    /* 紧凑 2×2 作品示意图网格（不过长、双端均保持精致比例） */
+    .project-showcase {
+      margin: 18px 0 6px;
+      padding: 12px;
+      background: #f6f9ff;
+      border: 1px solid var(--border-blue);
+      border-radius: 14px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid #dce6f7;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card img {
+      width: 100%;
+      aspect-ratio: 5 / 4;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .project-card-body {
+      padding: 8px 9px 9px;
+    }
+
+    .article .project-card-title {
+      margin: 0 0 2px;
+      font-size: 13px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .article .project-card-desc {
+      margin: 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .article .project-showcase-cap {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* 结尾金句 */
+    .closing-quote {
+      margin: 26px 0 10px;
+      padding: 20px 16px;
+      text-align: center;
+      background: #f8fbff;
+      border-top: 2px solid var(--brand-blue);
+      border-bottom: 1px solid var(--border-blue);
+      border-radius: 8px;
+    }
+
+    .closing-quote p {
+      margin: 0 0 8px;
+      font-size: var(--text-body);
+      line-height: 1.75;
+    }
+
+    .closing-quote p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 正式版底部访问统计栏 */
+    .article-footer {
+      padding: 14px 34px 20px;
+      border-top: 1px solid #f0f3f7;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      background: #fcfdff;
+    }
+
+    .visit-counter {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .visit-counter strong {
+      font-weight: 600;
+      color: var(--ink-body);
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 680px) {
+      body {
+        background: var(--bg-paper);
+      }
+
+      .stage {
+        padding: 0;
+      }
+
+      .article-shell {
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .article {
+        padding: 20px 18px 28px;
+      }
+
+      .article-title {
+        font-size: 21px;
+      }
+
+      .hero-content {
+        padding: 20px 18px 16px;
+      }
+
+      .article .hero-headline {
+        font-size: 22px;
+      }
+
+      .article-footer {
+        padding: 14px 18px 24px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .figure-grid,
+      .stat-grid,
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="article-shell">
+
+      <article class="article">
+        <h1 class="article-title">2027 寒假 4 天 3 夜，带 9-16 岁中小学生走进中山大学：零基础玩转 Vibe Coding 与 OpenClaw 智能体，亲手做出 2 份硬核 AI 作品！</h1>
+
+        <div class="article-meta">
+          <span class="article-account">文海教育</span>
+          <span>2026 年 12 月 15 日</span>
+          <span>广东 · 珠海</span>
+        </div>
+
+        <!-- 首屏封面主视觉 -->
+        <section class="hero-poster" aria-label="首屏封面主视觉">
+          <img src="images/hero-sysu-zhuhai.jpg" alt="中山大学珠海校区主教学楼与湖畔实景" />
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <p class="hero-host">文海教育主办 · 2027 寒假第一期</p>
+            <h2 class="hero-headline">人工智能前沿实践冬令营</h2>
+            <p class="hero-sub">解码大模型 · 玩转 Vibe Coding · 实战 OpenClaw 智能体</p>
+            <div class="hero-bar">2027.1.24-1.27（4 天 3 夜）｜中山大学珠海校区｜面向 9-16 岁中小学生｜限招 100 人</div>
+          </div>
+        </section>
+
+        <!-- 开篇情绪钩子 -->
+        <p>同样是一个寒假，很多孩子在题海、补习班和刷手机之间悄悄滑过；</p>
+        <p>而另一批同龄人，已经走进 985 大学真实实验室，用自然语言亲手「写」出了属于自己的创意软件，搭起了能自动干活的 AI 智能体。</p>
+        <p>2026 到 2027 年，人工智能早已跨过「只会聊天问答」的阶段。<span class="hl">用 AI 赋能高效学习、用 Vibe Coding 进行创意开发、用 AI Agent（智能体）拆解并解决真实问题</span>，正在成为新一代中小学生拉开思维差距的关键分水岭。</p>
+        <p>9 到 16 岁，恰恰是孩子逻辑思维快速成形、好奇心与动手欲最旺盛的黄金窗口。</p>
+        <p>这个寒假，<strong class="hl">文海教育</strong>正式推出 <strong class="hl">2027 寒假人工智能前沿实践冬令营</strong> -- <strong>4 天 3 夜</strong>，带 9-16 岁中小学生走进<strong class="hl">中山大学珠海校区</strong>，由<strong class="hl">中山大学一线人工智能专家教授团队</strong>亲自交付授课，零基础也能听得懂、上手做，让孩子带着 2 份真实 AI 作品和一套受用整个求学阶段的高效学习法满载而归！</p>
+
+        <!-- 核心速览卡 -->
+        <aside class="summary-card" aria-label="冬令营核心速览">
+          <h2 class="card-title">冬令营核心速览</h2>
+          <ul class="kv-list">
+            <li><span class="kv-label">主办与招生单位：</span>文海教育</li>
+            <li><span class="kv-label">营期与时长：</span>第一期 2027 年 1 月 24 日 -- 1 月 27 日（1 月 24 日 14:30 报到，<strong>4 天 3 夜</strong>）</li>
+            <li><span class="kv-label">上课与食宿地点：</span>中山大学珠海校区校内</li>
+            <li><span class="kv-label">招募对象与规模：</span>全国 9-16 岁中小学生，<strong class="hl">本期严格限招 100 人</strong>（额满即止）</li>
+            <li><span class="kv-label">统一报名费用：</span><strong class="hl-warm">5800 元 / 人</strong>（到校后全程一价全包，含校内食宿、课程与保险等）</li>
+          </ul>
+        </aside>
+
+        <!-- 板块 01 -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">01</span>
+            <h2 class="sec-title">为什么这个寒假，值得把 4 天 3 夜交给它？</h2>
+          </div>
+
+          <p>市面上叫「AI 研学」的营很多，但家长最怕花钱报了个「景区打卡 + 听两节概念课」的旅游团。</p>
+          <p>这一次，我们把 4 天 3 夜浓缩成一场<strong class="hl">专为 9-16 岁中小学生设计的高校级科创实战</strong>，用 4 个「真」彻底拉开差距：</p>
+
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <h3 class="pillar-title">真名校实景课堂，不做酒店走场</h3>
+              <p>全程吃、住、学都在<strong>中山大学珠海校区</strong>校内。孩子不是坐在校外会议室听宣讲，而是真正走进大学教学实验室、校园食堂与林荫校道，提前感受 985 高校的学术气场 -- 很多时候，一次真实的大学沉浸体验，比家长在耳边督促一百遍更能点燃内驱力。</p>
+            </div>
+            <div class="pillar-item">
+              <h3 class="pillar-title">真前沿硬核课纲，直击 2027 产业一线</h3>
+              <p>拒绝拿几年前的陈旧课件凑数。课程紧贴当下最炙手可热的 AI 技术浪潮，将<strong class="hl">大模型底层逻辑、AI 赋能高效学习、OpenClaw 智能体框架、Vibe Coding × AIGC 创意编程</strong>拆解为 9-16 岁孩子听得懂、跟得上的实战模块，不要求复杂编程基础也能快速上手。</p>
+            </div>
+            <div class="pillar-item">
+              <h3 class="pillar-title">真项目双作品产出，拒绝听完就忘</h3>
+              <p>「听懂」和「做出来」之间隔着十万八千里。本营坚持<strong class="hl">实践导向 + 双考核机制</strong>：4 天 3 夜里，每位学员不仅要独立完成 <strong>1 个 Vibe Coding 个人创意应用</strong>，更要以小组协作落地 <strong>1 个 AI Agent 智能体项目</strong>，并站上讲台完成公开路演与专家评审。</p>
+            </div>
+            <div class="pillar-item">
+              <h3 class="pillar-title">真青春全面成长，脑力与活力兼修</h3>
+              <p>既有硬核实验室里的专注打磨，也专门设置了《AI 项目汇报演讲技巧与表达力提升》补齐表达短板；晚间更融入「龙舟科普体验」「分组运动比赛」等特色第二课堂，让孩子们在并肩作战中学会沟通协作、结交志同道合的同频伙伴。</p>
+            </div>
+          </div>
+
+          <figure class="figure">
+            <img src="images/scene-lab-practice.jpg" alt="9-16 岁中小学生在现代大学人工智能实验室操作电脑学习编程与智能体" />
+            <figcaption>高校实验室实景实战示意：小组协作动手调试，真正从「听概念」走向「做产品」</figcaption>
+          </figure>
+        </section>
+
+        <!-- 板块 02 -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2 class="sec-title">谁来教？中山大学一线教授专家团队亲自交付</h2>
+          </div>
+
+          <p>对家长来说，AI 科创营有没有含金量，核心看「谁站在讲台上」。</p>
+          <p>本次冬令营由<strong>文海教育</strong>主办并负责全流程招生与营地服务，核心课程体系与现场教学则由<strong class="hl">中山大学人工智能相关领域一线教授与教研专家团队</strong>倾力交付。</p>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-value">70%+</div>
+              <p class="stat-desc"><strong>海外引进人才占比超 70%</strong><br />立足国际前沿视野，把鲜活的 AI 产业趋势带进青少年课堂。</p>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">7 位</div>
+              <p class="stat-desc"><strong>7 位「全球前 2% 顶尖科学家」</strong><br />以科研一线大咖视角，为 9-16 岁中小学生做好科学启蒙。</p>
+            </div>
+          </div>
+
+          <div class="callout-note">
+            <strong>小科普：什么是「全球前 2% 顶尖科学家榜单」？</strong>
+            该榜单由斯坦福大学 John P.A. Ioannidis 教授团队联合国际权威学术出版社爱思唯尔（Elsevier）发布，自 2019 年 7 月起已发布八期，基于 Scopus 权威引文数据遴选全球约 20 余万名排名前 2% 的顶尖科学家，代表国际学术界对其科研影响力的高度认可。
+          </div>
+
+          <p>更重要的是，专家团队深谙青少年的认知特点 -- 不会照搬晦涩的大学论文，而是通过通俗类比、现场演示和手把手实验，把听起来高不可攀的大模型与智能体，变成孩子马上能用、马上能造的趁手工具。</p>
+
+          <div class="faculty-showcase" aria-label="核心专家导师阵容">
+            <div class="faculty-head">
+              <span class="faculty-badge">核心师资阵容</span>
+              <p class="faculty-title">7 位全球前 2% 顶尖科学家领衔</p>
+            </div>
+            <div class="faculty-img-wrap">
+              <img src="images/ref-faculty-team.png" alt="郑子彬教授、吴嘉婧教授、黄华威教授、周育人教授、陈武辉教授、陈建国副教授、江山副教授" />
+            </div>
+            <p class="faculty-foot">郑子彬 教授 · 吴嘉婧 教授 · 黄华威 教授 · 周育人 教授 · 陈武辉 教授 · 陈建国 副教授 · 江山 副教授<br />注：具体每场授课专家安排以开营实际课表为准。</p>
+          </div>
+        </section>
+
+        <!-- 板块 03 -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2 class="sec-title">4 天 3 夜学什么？每天都有看得见的成长跃迁</h2>
+          </div>
+
+          <p>我们没有把 4 天 3 夜排成枯燥的「填鸭课」，而是设计了一条<strong class="hl">「破冰融入 -&gt; 认知破壁 -&gt; 动手创造 -&gt; 路演绽放」</strong>的完整成长曲线：</p>
+
+          <!-- 课程总表卡片 -->
+          <div class="schedule-wrap">
+            <div class="schedule-banner">
+              <p class="schedule-banner-title">2027 寒假人工智能前沿实践冬令营 · 4 天 3 夜课程总表（框架暂定）</p>
+              <p class="schedule-banner-sub">上午 9:00-12:00｜下午 14:30-17:30｜晚间 19:00-20:30（窄屏可左右滑动查看全表）</p>
+            </div>
+            <div class="schedule-scroll">
+              <table class="schedule-table">
+                <thead>
+                  <tr>
+                    <th>时间段</th>
+                    <th>DAY 1（1/24）<br />报到与开班</th>
+                    <th>DAY 2（1/25）<br />大模型与智能体</th>
+                    <th>DAY 3（1/26）<br />AI 软硬件创作</th>
+                    <th>DAY 4（1/27）<br />路演与结营</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="schedule-time">9:00-9:40</td>
+                    <td rowspan="2" class="schedule-merged">学员提前到校自由活动：逛校园博物馆，感受校园环境</td>
+                    <td>《大模型与 AI 前沿：从基础逻辑到产业全景认知课》</td>
+                    <td>《Vibe Coding × AIGC：创意编程与生成式 AI 应用入门》</td>
+                    <td>理论课程《AI 项目汇报演讲技巧与表达力提升》</td>
+                  </tr>
+                  <tr>
+                    <td class="schedule-time">9:40-12:00</td>
+                    <td>《AI 赋能学习：智能工具驱动的高效探索实践营》</td>
+                    <td>《创意应用开发：Vibe Coding 个人项目从零实现工坊》</td>
+                    <td>Vibe Coding 个人项目互评</td>
+                  </tr>
+                  <tr>
+                    <td class="schedule-time">14:30-15:10</td>
+                    <td rowspan="2" class="schedule-merged">学员报到、开班仪式、破冰活动</td>
+                    <td>《AI Agent 前沿：OpenClaw 框架与智能体应用实战课》</td>
+                    <td rowspan="2" class="schedule-merged">实践课程：团队 Agent 项目实践</td>
+                    <td>Agent 项目分组展示 &amp; 专家评审</td>
+                  </tr>
+                  <tr>
+                    <td class="schedule-time">15:10-17:30</td>
+                    <td>实践课程：Agent 项目选题、分组、考核讲解</td>
+                    <td>项目表彰、结业典礼</td>
+                  </tr>
+                  <tr>
+                    <td class="schedule-time">19:00-20:30</td>
+                    <td>第二课堂：龙舟科普体验</td>
+                    <td>第二课堂：分组运动比赛</td>
+                    <td>项目汇报材料整理</td>
+                    <td>结营返程</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="schedule-foot">注：以上课程内容为当前框架暂定版，具体课程安排、授课内容及师资可能结合教学实际适度调整，最终以开营实际课程为准；活动最终解释权归文海教育所有。</div>
+          </div>
+
+          <!-- 沉浸式每日行程拆解 -->
+          <div class="timeline">
+            <div class="day-block">
+              <h3 class="day-heading">DAY 1（1 月 24 日）｜初遇山海校园，破冰启程</h3>
+              <p>上午提前到校的家长与孩子可自由活动、逛校园博物馆，提前感受中山大学珠海校区的山海人文环境；14:30 起学员陆续报到入住，在充满仪式感的开班仪式与趣味破冰活动中快速卸下陌生感。晚间迎来极具大学特色的第二课堂 -- <strong class="hl">「龙舟科普体验」</strong>，了解岭南水乡与高校龙舟文化，在热身协作中迅速组建起自己的科创「战友圈」。</p>
+            </div>
+
+            <div class="day-block">
+              <h3 class="day-heading">DAY 2（1 月 25 日）｜认知破壁：大模型全景 × AI 赋能学习 × OpenClaw 智能体</h3>
+              <ul class="day-sublist">
+                <li><strong>上午 -- 打通认知，立刻赋能日常学习：</strong>先在《大模型与 AI 前沿》中理清人工智能发展脉络、大语言模型核心原理与 AI 数据安全伦理边界；紧接着进入《AI 赋能学习》实践营，教孩子直接用智能工具高效整理资料、拆解难题、优化提示词，把 AI 变成日常各科学习的「超级外脑」。</li>
+              </ul>
+              <figure class="day-figure">
+                <img src="images/ref-course-llm.png" alt="大模型与 AI 前沿课程课堂实拍参考" />
+                <figcaption>课程实景参考：高校多媒体实验室大模型与 AI 赋能学习课堂</figcaption>
+              </figure>
+              <ul class="day-sublist" style="margin-top: 12px;">
+                <li><strong>下午 -- 切入 2027 核心赛道 OpenClaw：</strong>在《AI Agent 前沿：OpenClaw 框架与智能体应用实战课》中，彻底搞懂「只会一问一答的聊天 AI」与「能自主规划执行任务的智能体」的本质差异，动手接触开源框架基础操作；随后进入团队 Agent 项目选题、分组与考核讲解，明确攻坚方向。</li>
+              </ul>
+              <figure class="day-figure">
+                <img src="images/ref-course-openclaw.png" alt="OpenClaw 智能体实战与小组研讨课堂实拍参考" />
+                <figcaption>课程实景参考：AI Agent 框架实战与小组项目选题研讨</figcaption>
+              </figure>
+              <ul class="day-sublist" style="margin-top: 12px;">
+                <li><strong>晚间 -- 第二课堂分组运动比赛：</strong>走出实验室，在挥洒汗水中释放青春活力，让团队默契值瞬间拉满。</li>
+              </ul>
+            </div>
+
+            <div class="day-block">
+              <h3 class="day-heading">DAY 3（1 月 26 日）｜从使用者跃迁为创造者：Vibe Coding 工坊 × 团队项目攻坚</h3>
+              <ul class="day-sublist">
+                <li><strong>上午 -- 人人都能造软件的 Vibe Coding：</strong>进入《Vibe Coding × AIGC》理论入门与《个人项目从零实现工坊》。即使没有深厚代码基础，也能学会用自然语言精准引导 AI 生成代码、设计界面并反复调试，亲手做出属于自己的第一个创意小程序或趣味互动应用。</li>
+                <li><strong>下午至晚间 -- 沉浸式团队 Agent 实战：</strong>各小组围绕选定课题展开多轮协作开发与实测优化，晚上集中打磨项目汇报材料与演示脚本，真刀真枪体验一次高校科创团队的研发冲刺。</li>
+              </ul>
+              <figure class="day-figure">
+                <img src="images/ref-course-vibecoding.png" alt="Vibe Coding 创意编程与个人项目工坊实拍参考" />
+                <figcaption>课程实景参考：Vibe Coding × AIGC 理论精讲与个人创意应用上机工坊</figcaption>
+              </figure>
+            </div>
+
+            <div class="day-block">
+              <h3 class="day-heading">DAY 4（1 月 27 日）｜站上名校讲台：演讲赋能、专家评审与荣誉结营</h3>
+              <ul class="day-sublist">
+                <li><strong>上午 -- 练就表达力，碰撞好创意：</strong>在《AI 项目汇报演讲技巧与表达力提升》中掌握清晰呈现技术方案的逻辑与舞台台风；随后开展 <strong>Vibe Coding 个人项目互评</strong>，在展示与欣赏同伴作品的过程中互相启发。</li>
+                <li><strong>下午 -- 高光路演与荣耀收官：</strong>迎来全营最激动人心的<strong class="hl">「Agent 项目分组展示 &amp; 专家评审」</strong>！每个小组自信登台汇报智能体成果，接受来自中山大学一线专家的现场提问与专业点拨；最后在庄重而热烈的<strong>项目表彰与结业典礼</strong>中收获荣誉，满载成长踏上归程。</li>
+              </ul>
+              <figure class="day-figure">
+                <img src="images/ref-course-demo.png" alt="项目分组展示与专家评审答辩现场实拍参考" />
+                <figcaption>DAY 4 答辩实景参考：学员分组登台公开汇报，接受专家现场评审点拨</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- 板块 04 -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2 class="sec-title">4 天 3 夜结束后，孩子能真正带走什么？</h2>
+          </div>
+
+          <p>不谈空泛的「开阔眼界」，这一次，孩子带回家的是 <strong class="hl">4 份实打实的成长收获</strong>：</p>
+
+          <ul class="outcome-list">
+            <li>
+              <span class="outcome-title">1. 1 份独立完成的 Vibe Coding 个人创意作品</span>
+              从奇思妙想到真实可运行的数字作品，亲手突破「我不会写代码」的心理门槛，收获面向未来的创造自信。
+            </li>
+            <li>
+              <span class="outcome-title">2. 1 次团队 AI Agent 智能体实战与名校专家评审经历</span>
+              从贴近中小学生日常的学习规划助手、学科难题答疑智能体，到创意音乐、运动健康或生活陪伴类智能体，完整走通「发现问题 -&gt; 技术设计 -&gt; 协作开发 -&gt; 公开答辩」的科创全闭环。
+            </li>
+            <li>
+              <span class="outcome-title">3. 4 重有形学习认证与专家推荐礼遇</span>
+              参照高规格名校科创营认证体系，为学员配齐 4 份扎实可核验的成长凭证，为孩子中小学阶段综合素质成长留下一份硬核见证：
+              <div class="cert-grid">
+                <div class="cert-item">
+                  <strong>正式《录取通知书》</strong>
+                  <span>完成报名核验与缴费后发放，拉满名校入营仪式感。</span>
+                </div>
+                <div class="cert-item">
+                  <strong>官方结业证书</strong>
+                  <span>顺利完成全部理论学习、项目实践与答辩考核即可获颁。</span>
+                </div>
+                <div class="cert-item">
+                  <strong>区块链永久认证</strong>
+                  <span>学习成果支持区块链永久存证与在线查验，真实可溯。</span>
+                </div>
+                <div class="cert-item">
+                  <strong>表彰荣誉 &amp; 专家署名推荐信</strong>
+                  <span>答辩及实践表现优异者，获颁项目表彰及授课专家署名推荐信。</span>
+                </div>
+              </div>
+              <figure class="figure" style="margin-top: 14px;">
+                <img src="images/ref-certificates.png" alt="录取通知书、结业证书、区块链永久认证与专家推荐信参考样式" style="padding: 6px; background: #ffffff;" />
+                <figcaption>学习证书与推荐信参考样式（以实际开营颁发为准）</figcaption>
+              </figure>
+            </li>
+            <li>
+              <span class="outcome-title">4. 一套可迁移回日常的 AI 学习法与更清晰的目标感</span>
+              回到学校后，孩子不再只是被动消费短视频的「手机用户」，而是懂得驾驭智能工具提效、见过顶尖大学真实模样、心中有方向的新一代探索者。
+            </li>
+          </ul>
+
+          <div class="project-showcase" aria-label="9-16 岁中小学生 AI 作品方向示例">
+            <div class="project-grid">
+              <div class="project-card">
+                <img src="images/ref-project-math.png" alt="学科智能学习助手项目界面参考" />
+                <div class="project-card-body">
+                  <p class="project-card-title">学科智能学习助手</p>
+                  <p class="project-card-desc">难题拆解与个性化学习路径</p>
+                </div>
+              </div>
+              <div class="project-card">
+                <img src="images/ref-project-music.png" alt="音乐制作 AI 智能体项目界面参考" />
+                <div class="project-card-body">
+                  <p class="project-card-title">音乐制作 AI 智能体</p>
+                  <p class="project-card-desc">一键生成旋律、伴奏与配乐</p>
+                </div>
+              </div>
+              <div class="project-card">
+                <img src="images/ref-project-fitness.png" alt="运动健康大模型项目界面参考" />
+                <div class="project-card-body">
+                  <p class="project-card-title">运动健康大模型</p>
+                  <p class="project-card-desc">运动指导与健康饮食分析</p>
+                </div>
+              </div>
+              <div class="project-card">
+                <img src="images/ref-project-pet.png" alt="宠物陪伴智能体项目界面参考" />
+                <div class="project-card-body">
+                  <p class="project-card-title">宠物陪伴智能体</p>
+                  <p class="project-card-desc">拟人化情感对话与趣味交互</p>
+                </div>
+              </div>
+            </div>
+            <p class="project-showcase-cap">参考学员 AI 作品方向示意：覆盖学科助教、创意音乐、运动健康与情感陪伴等实用场景</p>
+          </div>
+        </section>
+
+        <!-- 板块 05 -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">05</span>
+            <h2 class="sec-title">吃住学全在校内，把家长最关心的安心感拉满</h2>
+          </div>
+
+          <p>把 9-16 岁的孩子送去参加 4 天 3 夜的跨城冬令营，家长最看重的一定是<strong>环境与安全</strong>。这方面我们坚持高标准透明落地：</p>
+
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <h3 class="pillar-title">山海校园，安心静学</h3>
+              <p>中山大学珠海校区依山傍海、环境优雅，图书馆、教学实验室、体育场馆与林荫步道设施完备，让孩子在安全纯净的大学校园里专心探索。</p>
+            </div>
+            <div class="pillar-item">
+              <h3 class="pillar-title">校内食宿 + 24 小时安保闭环</h3>
+              <p>全程在<strong>中山大学校内食堂</strong>享用营养早中晚餐，入住<strong>校内规范住宿环境</strong>，校内活动统一组织，配备 <strong>24 小时校园专业安保</strong> 与 <strong>营期专属国内保险</strong>，全封闭管理省去校外奔波隐患。</p>
+            </div>
+            <div class="pillar-item">
+              <h3 class="pillar-title">文海教育全程跟班，动态实时透明</h3>
+              <p>从报到入营到结营返程，文海教育配备专属班主任与助教团队全程陪同管理，家长专属微信群<strong>每日图文播报</strong>课堂瞬间、项目进展与食宿日常，即使不在身边，家长也能随时看见孩子的专注与笑脸。</p>
+            </div>
+          </div>
+
+          <div class="env-gallery">
+            <figure class="figure">
+              <img src="images/ref-campus-env.png" alt="中山大学珠海校区校园环境实景：图书馆、天琴中心、校道草坪、唐家湾沙滩、体育馆与音乐厅" />
+              <figcaption>校园环境实景：图书馆、天琴中心、校道草坪、唐家湾沙滩、体育馆与音乐厅</figcaption>
+            </figure>
+            <figure class="figure">
+              <img src="images/ref-venue-safety.png" alt="教学实验室、校区食堂、校内住宿环境与 24 小时校园安保实景" />
+              <figcaption>教学场地与食宿安全保障：教学实验室、校区食堂、住宿环境、24 小时校园安保</figcaption>
+            </figure>
+            <figure class="figure">
+              <img src="images/ref-second-class.png" alt="往期第二课堂活动实景：趣味运动会、划船机体验、球类比赛、破冰活动与参观博物馆" />
+              <figcaption>第二课堂活力实景：趣味运动会、划船机体验、球类赛事、破冰活动与博物馆参观</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 板块 06 -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">06</span>
+            <h2 class="sec-title">2027 寒假第一期招募信息 &amp; 报名费用</h2>
+          </div>
+
+          <div class="enroll-card">
+            <div class="enroll-head">文海教育 · 2027 寒假人工智能前沿实践冬令营</div>
+            <div class="enroll-body">
+              <ul class="kv-list">
+                <li><span class="kv-label">主办与招生单位：</span>文海教育</li>
+                <li><span class="kv-label">课程交付与场地：</span>中山大学一线人工智能专家教授团队交付，中山大学珠海校区校内上课与食宿</li>
+                <li><span class="kv-label">第一期营期：</span>2027 年 1 月 24 日 -- 1 月 27 日（1 月 24 日 14:30 报到，<strong>4 天 3 夜</strong>）</li>
+                <li><span class="kv-label">招募对象：</span>全国 9-16 岁中小学生（对人工智能、科技创造有兴趣，具备良好学习习惯与探索精神）</li>
+                <li><span class="kv-label">招生名额：</span><strong class="hl">本期严格限招 100 人</strong>，以完成缴费时间先后锁定席位，额满即止</li>
+              </ul>
+
+              <div class="price-panel">
+                <h3 class="price-title">统一报名费用</h3>
+
+                <div class="price-row">
+                  <div class="price-tier">
+                    <strong>官方标准营费</strong>
+                    <small>4 天 3 夜 · 中山大学珠海校区到校一价全包</small>
+                  </div>
+                  <div class="price-amount">
+                    5800<span class="price-unit"> 元 / 人</span>
+                  </div>
+                </div>
+
+                <p class="group-note"><strong>报名说明：</strong>本期严格限招 100 人，具体报名事宜与席位确认请联系您的推荐老师或报名对接人。</p>
+              </div>
+
+              <ul class="kv-list">
+                <li><span class="kv-label">费用包含（到校全包）：</span><strong>到校后全程一价全包</strong> -- 含 3 晚中山大学珠海校区校内住宿、营期内校园食堂营养早中晚餐、校内活动统一交通、营期专属国内保险、专家教授与助教班主任全流程服务费、课程教材与实验室上机实践费、录取通知书 / 结业证书与表彰物料等。</li>
+                <li><span class="kv-label">费用不含：</span>学员各地往返中山大学珠海校区的大交通费用及营期内个人额外消费。</li>
+                <li><span class="kv-label">特别说明：</span>当前公布的课程内容为框架暂定版，具体课程安排、授课内容及师资可能结合教学实际适度调整，最终以开营实际课程为准；本冬令营由文海教育独立主办与招生，活动最终解释权归文海教育所有。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 板块 07 -->
+        <section class="sec">
+          <div class="sec-head">
+            <span class="sec-num">07</span>
+            <h2 class="sec-title">2 步轻松报名，锁定 2027 寒假 100 人席位</h2>
+          </div>
+
+          <ol class="steps-list">
+            <li><strong>第 1 步 · 扫码锁位缴费：</strong>与报名对接老师确认席位及缴费信息后，扫描下方<strong>官方报名缴费二维码</strong>完成支付（支持微信支付、支付宝、云闪付、数字人民币），缴费后请保存付款凭证截图发给报名对接老师登记。</li>
+            <li><strong>第 2 步 · 领录取通知书 &amp; 入群备营：</strong>核验完成后发放正式《录取通知书》与《入营须知》，邀请进入专属家长服务群，静待 1 月 24 日开启名校 AI 探索之旅！</li>
+          </ol>
+
+          <div class="qr-dual-card">
+            <div class="qr-dual-head">
+              <h4>文海教育 · 官方报名缴费通道</h4>
+              <p>与报名对接老师确认席位及缴费信息后，长按识别下方官方收款码即可完成缴费锁位</p>
+            </div>
+            <div class="qr-dual-grid">
+              <div class="qr-item pay">
+                <img src="images/qr-payment.png" alt="文海教育冬令营官方缴费二维码" />
+                <div class="qr-item-title">官方报名缴费码</div>
+                <p class="qr-item-desc">支持微信支付 / 支付宝 / 云闪付 / 数字人民币<br />缴费后请保存付款凭证截图用于报名登记</p>
+              </div>
+            </div>
+            <p class="qr-dual-tip">温馨提示：本期严格限招 100 人，席位以实际完成缴费时间先后锁定，额满即止。</p>
+          </div>
+
+          <div class="closing-quote">
+            <p><strong class="hl-warm">2027 寒假第一期严格限招 100 人，席位先到先得，额满即止。</strong></p>
+            <p>这个寒假，给孩子一次站在大学实验室里亲手创造 AI 世界的机会 -- 也许，改变未来的那颗种子，就在这 4 天 3 夜里发芽。</p>
+          </div>
+        </section>
+      </article>
+
+      <footer class="article-footer" aria-label="页面访问统计">
+        <span class="visit-counter">阅读 <strong id="visit-count">1500</strong></span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const BASE_COUNT = 1500;
+      const STORAGE_KEY = 'wenhai_yanxue_2027_channel_5800_visit_count';
+      // 如需全网跨设备共享真实累计，可将后端或云函数计数接口 URL 填在此处（需返回 JSON：{ "count": 数字 }）
+      const REMOTE_COUNTER_URL = '';
+
+      const countEl = document.getElementById('visit-count');
+      if (!countEl) return;
+
+      let nextCount = BASE_COUNT + 1;
+      try {
+        const saved = parseInt(window.localStorage.getItem(STORAGE_KEY) || '', 10);
+        const current = Number.isFinite(saved) && saved >= BASE_COUNT ? saved : BASE_COUNT;
+        nextCount = current + 1;
+        window.localStorage.setItem(STORAGE_KEY, String(nextCount));
+      } catch (err) {
+        // 无痕模式或禁用 localStorage 时回退到默认展示值
+        nextCount = BASE_COUNT + 1;
+      }
+
+      countEl.textContent = String(nextCount);
+
+      if (REMOTE_COUNTER_URL) {
+        fetch(REMOTE_COUNTER_URL, { method: 'GET', cache: 'no-store' })
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            const remote = data && Number(data.count);
+            if (Number.isFinite(remote) && remote >= 0) {
+              const merged = Math.max(nextCount, BASE_COUNT + Math.floor(remote));
+              countEl.textContent = String(merged);
+              try {
+                window.localStorage.setItem(STORAGE_KEY, String(merged));
+              } catch (_) {}
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
